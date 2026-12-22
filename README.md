@@ -115,6 +115,7 @@ node server.js
 ```bash
 cd ../frontend
 npm install
+cp client/config.example.js client/config.js   # put your Yandex Maps key there, without it only the map is missing
 npm run dev          # public site:  http://localhost:5173
 npm run dev:admin    # admin panel:  http://admin.localhost:5174/login/login.html
 ```

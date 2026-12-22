@@ -1,4 +1,10 @@
-ymaps.ready(init);
+// Yandex Maps: the key is in config.js, which is not in git (see config.example.js). Without it the page works, only the map is missing
+if (window.YANDEX_MAPS_KEY) {
+    const script = document.createElement('script');
+    script.src = `https://api-maps.yandex.ru/2.1/?lang=en_US&apikey=${encodeURIComponent(window.YANDEX_MAPS_KEY)}`;
+    script.onload = () => ymaps.ready(init);
+    document.head.append(script);
+}
 function init(){
     var officeCoords = [43.247408, 76.868282];
 

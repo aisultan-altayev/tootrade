@@ -618,9 +618,6 @@
         location.href = root + LOGIN;
     }, true);
 
-    // The office map needs a third-party key, so the demo shows a placeholder instead
-    window.ymaps = { ready() {} };
-
     // --- Demo controls ---
     const styles = `
         .demo-bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 900; display: flex; flex-wrap: wrap;

@@ -9,7 +9,8 @@ const frontend = join(here, '..');
 const out = join(frontend, 'dist-demo');
 
 rmSync(out, { recursive: true, force: true });
-cpSync(join(frontend, 'client'), out, { recursive: true });
+// config.js holds the real map key
+cpSync(join(frontend, 'client'), out, { recursive: true, filter: (path) => !/config(\.example)?\.js$/.test(path) });
 cpSync(join(frontend, 'admin'), join(out, 'admin'), { recursive: true });
 cpSync(join(here, 'demo.js'), join(out, 'demo.js'));
 // GitHub Pages: serve the files as they are, without Jekyll
@@ -23,7 +24,7 @@ const CONTACTS = [
     [/<a href="mailto:[^"]*">[^<]*<\/a>/g, '<span>demo@example.com</span>'],
     [/<div class="oc-label">286\/7[^<]*<\/div>/g, '<div class="oc-label">1 Demo St.</div>'],
     [/Amanat rent BC/g, 'Demo Business Center'],
-    [/<script src="https:\/\/api-maps\.yandex\.ru[^>]*><\/script>\s*/g, '']
+    [/<script src="config\.js"><\/script>\s*/g, '']
 ];
 
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
@@ -54,7 +55,7 @@ writeFileSync(clientPath, readFileSync(clientPath, 'utf8')
 
 const leaks = files.filter((f) => /\.(html|js)$/.test(f.name))
     .map((f) => join(f.parentPath, f.name))
-    .filter((path) => /apikey=|77059900010|705 990|Amanat|info@tootrade/.test(readFileSync(path, 'utf8')));
+    .filter((path) => /apikey=[0-9a-f]|YANDEX_MAPS_KEY = |77059900010|705 990|Amanat|info@tootrade/.test(readFileSync(path, 'utf8')));
 if (leaks.length) throw new Error(`Real contacts or keys left in: ${leaks.join(', ')}`);
 
 console.log(`Demo built: ${relative(process.cwd(), out) || out} (${files.length} files)`);
