@@ -6,7 +6,7 @@ ALTER TABLE admins ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMP;
 ALTER TABLE admins DROP CONSTRAINT IF EXISTS admins_role_check;
 ALTER TABLE admins ADD CONSTRAINT admins_role_check CHECK (role IN ('broker', 'superadmin'));
 
--- Test super admin, password "1234": change it right after the first login on a real server
+-- Super admin without a usable password ('!' is not a bcrypt hash): set it with `node seed-admins.js` in /backend
 INSERT INTO admins (name, surname, phone_number, email, password_hash, role) VALUES
-    ('Super', 'Admin', '+7(700)000-00-00', 'super@tootrade.kz', '$2b$10$6rUt7nwrDgtCwqn1MtjXne3LN6lSQjDPtPVbcdxc80eZ/XiYNKETO', 'superadmin')
+    ('Super', 'Admin', '+7(700)000-00-00', 'super@tootrade.kz', '!', 'superadmin')
 ON CONFLICT (email) DO NOTHING;

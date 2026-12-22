@@ -68,16 +68,16 @@ CREATE INDEX idx_companies_analytics
     ON companies (owner_id, status, archived_at);
 
 --Test data
---passwords are hashed by bcrypt
+--admins have no usable password ('!' is not a bcrypt hash): set them with `node seed-admins.js` in /backend
 
 --Administrators,
 INSERT INTO admins (name, surname, phone_number, email, password_hash) VALUES
-                                                                           ('Aisultan', 'Altayev', '+7(701)111-22-33', 'ice@tootrade.kz', '$2b$10$6rUt7nwrDgtCwqn1MtjXne3LN6lSQjDPtPVbcdxc80eZ/XiYNKETO'),
-                                                                           ('John', 'Smith', '+7(702)444-55-66', 'john@tootrade.kz', '$2b$10$6rUt7nwrDgtCwqn1MtjXne3LN6lSQjDPtPVbcdxc80eZ/XiYNKETO');
+                                                                           ('Aisultan', 'Altayev', '+7(701)111-22-33', 'ice@tootrade.kz', '!'),
+                                                                           ('John', 'Smith', '+7(702)444-55-66', 'john@tootrade.kz', '!');
 
 -- Super admin: manages brokers, owns no companies
 INSERT INTO admins (name, surname, phone_number, email, password_hash, role) VALUES
-    ('Super', 'Admin', '+7(700)000-00-00', 'super@tootrade.kz', '$2b$10$6rUt7nwrDgtCwqn1MtjXne3LN6lSQjDPtPVbcdxc80eZ/XiYNKETO', 'superadmin');
+    ('Super', 'Admin', '+7(700)000-00-00', 'super@tootrade.kz', '!', 'superadmin');
 
 -- Sellers
 INSERT INTO sellers (admin_id, name, surname, phone_number) VALUES

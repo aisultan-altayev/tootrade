@@ -5,6 +5,22 @@ Tootrade CRM is a comprehensive B2B/B2C web management application with an integ
 
 The application features a custom, interactive UI with advanced filtering capabilities, a dedicated pipeline for client requests, a timeline-based note-tracking system, and a robust data analytics module for performance tracking.
 
+##  Demo without a server
+The demo build runs the real pages entirely in the browser: `frontend/demo/demo.js` answers every `/api/*` call and keeps the changes in `localStorage`. All data is fictional, no password is needed.
+```bash
+cd frontend
+npm install
+npm run build:demo     # static files in frontend/dist-demo, work under any path
+npm run preview:demo   # http://localhost:4180
+```
+The public site is at the root and the panel at `/admin/login/login.html`. The bar at the bottom opens the panel as a broker or as the super admin and resets the data.
+
+| Broker panel | Statistics |
+|---|---|
+| ![Companies in the broker panel](docs/demo-companies.png) | ![Statistics](docs/demo-statistics.png) |
+| **Public catalog** | **Super admin** |
+| ![Public catalog](docs/demo-catalog.png) | ![Super admin panel](docs/demo-superadmin.png) |
+
 ##  Key Features
 
 ### Analytics & Reporting (New!)
@@ -64,15 +80,15 @@ This repository contains both the frontend and backend of the application:
   * `routes/auth.js` - `/api/admins` (login, logout, profile)
   * `routes/admin/` - `/api/admin/*`: `companies.js`, `clients.js`, `sellers.js`, `statistics.js`
   * `routes/superadmin.js` - `/api/superadmin/*` (broker management, super admin only)
-  * `hash.js` - bcrypt password hashing script
-* `database.sql` - SQL schema to easily initialize the PostgreSQL database tables. **Passwords for admins are "1234"**. Super admin: `super@tootrade.kz`
+  * `seed-admins.js` - sets the passwords of the test admins from `.env`
+* `database.sql` - SQL schema to easily initialize the PostgreSQL database tables. The test admins (`ice@tootrade.kz`, `john@tootrade.kz`, super admin `super@tootrade.kz`) get their passwords from `backend/.env`, see the setup below
 * `deploy/migrations/` - changes for databases created before them (`002_superadmin.sql` adds roles and the super admin)
 
 ## Local Setup & Installation
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/leors1337/tootrade.git
+git clone https://github.com/aisultan-altayev/tootrade.git
 cd tootrade
 ```
 
@@ -86,6 +102,10 @@ cd backend
 npm install
 ```
 * Rename `.env.example` to `.env` and fill in your database credentials and secret keys.
+* Choose your own passwords for the test admins in `.env` (`SEED_BROKER1_PASSWORD`, `SEED_BROKER2_PASSWORD`, `SEED_SUPERADMIN_PASSWORD`, 12-72 characters) and apply them. Until then nobody can log in to the panel:
+```bash
+node seed-admins.js
+```
 * Start the server:
 ```bash
 node server.js

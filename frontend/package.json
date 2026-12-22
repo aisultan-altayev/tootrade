@@ -7,6 +7,8 @@
     "dev": "vite client --config vite.config.js",
     "dev:admin": "vite admin --config vite.config.js --port 5174",
     "build": "vite build client --config vite.config.js --outDir ../dist --emptyOutDir",
+    "build:demo": "node demo/build.mjs",
+    "preview:demo": "vite preview --outDir dist-demo --port 4180",
     "lint": "eslint .",
     "preview": "vite preview"
   },
